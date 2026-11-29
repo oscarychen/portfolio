@@ -11,11 +11,11 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: "Calgary Hiking Club",
-    description: "A community website for the Calgary Hiking Club, helping local hikers discover trails and join group hikes around Calgary and the Rockies",
+    description: "Group hikes in the Rockies and foothills around Calgary, with carpools to the trailhead, a chat for each hike, and safety check-ins that alert emergency contacts",
     date: "2026",
-    image: "/images/mountain.svg",
+    image: "https://calgaryhiking.club/favicon.svg",
     url: "https://calgaryhiking.club",
-    tags: ["Community", "Web"],
+    tags: ["Community", "Carpooling", "Safety check-in"],
   },
   {
     name: "PotatoRun",
