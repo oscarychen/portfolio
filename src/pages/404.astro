@@ -1,0 +1,50 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_NAME } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Page not found | ${SITE_NAME}`} description="This page could not be found." noindex />
+		<style>
+			.not-found {
+				text-align: center;
+				padding: 4em 0 3em;
+			}
+			.code {
+				font-size: 4rem;
+				font-weight: 700;
+				line-height: 1;
+				color: var(--accent);
+				margin: 0 0 0.25em;
+			}
+			.not-found p {
+				color: rgb(var(--text-muted));
+			}
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.75em;
+				margin-top: 1.5em;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main class="not-found">
+			<p class="code" aria-hidden="true">404</p>
+			<h1>Lost on the trail</h1>
+			<p>This page doesn't exist, or it moved. Try one of these instead.</p>
+			<div class="actions">
+				<a class="button button-primary" href="/">Home</a>
+				<a class="button button-secondary" href="/blog/">Blog</a>
+				<a class="button button-secondary" href="/contact/">Contact</a>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

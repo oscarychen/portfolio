@@ -2,6 +2,7 @@
 title: "Web security: Cookies and Same origin policy"
 description: "Examining how cookies and same origin policy are parts of different security models"
 pubDate: "Dec 9 2021"
+tags: ["Web security"]
 ---
 
 ## Cookie vs Same Origin Policy

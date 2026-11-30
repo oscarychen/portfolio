@@ -2,6 +2,7 @@
 title: "Postgres ltree"
 description: "Postgres extension for querying tree data efficiently"
 pubDate: "Mar 10 2023"
+tags: ["Postgres"]
 ---
 
 This is based on [previous post](/blog/django_hierarchical_tree_data/) about use of materialized path in sql database, using postgres's official ltree extension to achieve even more efficient and full set of materialized path features.

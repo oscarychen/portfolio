@@ -1,7 +1,9 @@
 ---
 title: "Using Conda environments in Jupyter Notebook"
-description: ""
+description: "Create a Conda environment, register it as a Jupyter kernel, and remove it again when you are done."
 pubDate: "Aug 23 2021"
+tags: ["Python", "Tooling"]
+note: true
 ---
 
 Create a Conda environment

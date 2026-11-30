@@ -2,6 +2,7 @@
 title: "Working with tree data structure efficiently in PostgresSQL and Django"
 description: "Materialized path for navigating tree data structure in relational database"
 pubDate: "Dec 6 2021"
+tags: ["Django", "Postgres"]
 ---
 
 There are two typical models for dealing with tree data structure in SQL databases: [adjacency list model and nested set model](https://mikehillyer.com/articles/managing-hierarchical-data-in-mysql/). There are several packages for Django that implements these models such as [django-mptt](https://github.com/django-mptt/django-mptt), [django-tree-queries](https://github.com/matthiask/django-tree-queries), and [django-treebeard](https://github.com/django-treebeard/django-treebeard).

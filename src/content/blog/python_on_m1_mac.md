@@ -2,6 +2,8 @@
 title: "Setting up Python, XGBoost, Scipy on M1 Mac"
 description: "A guide to setting up Python, XGBoost, and Scipy on M1 Macs using Rosetta"
 pubDate: "Jul 23 2021"
+tags: ["Python", "Tooling"]
+note: true
 ---
 
 As of July 2021, installing Python Xgboost on the M1 Macs is still confusing. The Python Xgboost library relies on Scipy, which requires a Fortran compiler, which is not available because GCC is not yet available for M1 (while Scipy does not support Flang). You may succeed in installing Python xgboost library without doing what I have described below and yet encounter issue running the library. I find the easiest thing currently is to just run Terminal with Rosetta, and go from there...

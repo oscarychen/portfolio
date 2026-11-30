@@ -1,13 +1,29 @@
 ---
+import { getImage } from 'astro:assets';
 import AboutHeroImage from '../assets/about.webp';
+import ProfileImage from '../assets/profile.webp';
 import Layout from '../layouts/BlogPost.astro';
+import { AUTHOR_SKILLS, SOCIAL_LINKS } from '../consts';
+import { breadcrumbSchema, personSchema, profilePageSchema } from '../lib/schema';
+
+const pageUrl = new URL('/about/', Astro.site).toString();
+const profile = await getImage({ src: ProfileImage, width: 400, format: 'jpg' });
+const jsonLd = [
+	personSchema(new URL(profile.src, Astro.site).toString()),
+	profilePageSchema(pageUrl),
+	breadcrumbSchema([
+		{ name: 'Home', url: new URL('/', Astro.site).toString() },
+		{ name: 'About', url: pageUrl },
+	]),
+];
 ---
 
 <Layout
+	page
 	title="About Me"
-	description="An engineer by heart"
-	pubDate={new Date('Dec 31 2025')}
+	description="Oscar Chen is a Calgary software engineer with a background in operations engineering and a Master's in Software Engineering focused on machine learning."
 	heroImage={AboutHeroImage}
+	jsonLd={jsonLd}
 >
 	<p>
 		I am an engineer with over a dozen years of experience spanning multiple industries and technical disciplines.
@@ -21,12 +37,40 @@ import Layout from '../layouts/BlogPost.astro';
 	<p>
 		At my core, I am a builder. I specialize in translating complex, physical-world challenges into elegant digital solutions. I’m driven by an innate love for problem-solving—a passion that follows me home, where I spend much of my spare time tackling hobby projects and learning new systems.
 	</p>
+
+	<h2>What I work with</h2>
+	<ul class="skills">
+		{AUTHOR_SKILLS.map((skill) => <li class="tag">{skill}</li>)}
+	</ul>
+
+	<h2>Get in touch</h2>
+	<p>
+		Want to see my resume or talk about a project? <a href="/contact/">Send me a message</a> and I usually reply within
+		24 hours. You can also find my code on <a href={SOCIAL_LINKS.github} rel="me">GitHub</a> and me on
+		<a href={SOCIAL_LINKS.mastodon} rel="me">Mastodon</a>.
+	</p>
+
 	<p class="about-see-also">
-		See also: <a href="/memories">A trip down the memory lane</a>.
+		See also: <a href="/memories/">A trip down memory lane</a>.
 	</p>
 </Layout>
 
 <style>
+	h2 {
+		font-size: 1.3em;
+		margin-top: 1.75em;
+	}
+	.skills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em;
+		margin: 0 0 1.5em;
+		padding: 0;
+		list-style: none;
+	}
+	.skills .tag {
+		font-size: 0.8rem;
+	}
 	.about-see-also {
 		margin-top: 2.25em;
 		padding-top: 1.5em;

@@ -1,19 +1,59 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import { SITE_NAME } from '../consts';
+import { blogPostingSchema, breadcrumbSchema } from '../lib/schema';
+import ProfileImage from '../assets/profile.webp';
 
-type Props = CollectionEntry<'blog'>['data'];
+type PostLink = { id: string; title: string };
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+type Props = Partial<CollectionEntry<'blog'>['data']> & {
+	title: string;
+	description: string;
+	/** Set on standalone pages (e.g. About) that reuse this layout. */
+	page?: boolean;
+	prev?: PostLink;
+	next?: PostLink;
+	jsonLd?: Record<string, unknown>[];
+};
+
+const { title, description, pubDate, updatedDate, heroImage, tags = [], page = false, prev, next, jsonLd } = Astro.props;
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+let schema = jsonLd ?? [];
+if (!page && pubDate) {
+	const heroUrl = heroImage
+		? new URL((await getImage({ src: heroImage, format: 'jpg', width: 1200 })).src, Astro.site).toString()
+		: undefined;
+	schema = [
+		blogPostingSchema({ url: pageUrl, title, description, pubDate, updatedDate, image: heroUrl, tags }),
+		breadcrumbSchema([
+			{ name: 'Home', url: new URL('/', Astro.site).toString() },
+			{ name: 'Blog', url: new URL('/blog/', Astro.site).toString() },
+			{ name: title, url: pageUrl },
+		]),
+	];
+}
+const pageTitle = `${title} | ${SITE_NAME}`;
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead
+			title={pageTitle}
+			description={description}
+			image={heroImage}
+			type={page ? 'profile' : 'article'}
+			publishedTime={page ? undefined : pubDate}
+			modifiedTime={page ? undefined : updatedDate}
+			tags={tags}
+			jsonLd={schema}
+		/>
 		<style>
 			main {
 				width: calc(100% - 2em);
@@ -37,21 +77,99 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				padding: 1em;
 				color: rgb(var(--text));
 			}
+			.back-link {
+				display: inline-flex;
+				align-items: center;
+				min-height: 44px;
+				font-size: 0.85rem;
+			}
 			.title {
 				margin-bottom: 1em;
-				padding: 1em 0;
+				padding: 0.5em 0 0;
 				text-align: center;
-				line-height: 1;
 			}
 			.title h1 {
-				margin: 0 0 0.5em 0;
+				margin: 0 0 0.4em 0;
+				line-height: 1.2;
 			}
 			.date {
 				margin-bottom: 0.5em;
+				font-size: 0.9em;
 				color: rgb(var(--text-muted));
 			}
 			.last-updated-on {
 				font-style: italic;
+			}
+			.post-tags {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.4em;
+				margin: 0.5em 0 0;
+				padding: 0;
+				list-style: none;
+			}
+			.author-box {
+				display: flex;
+				align-items: center;
+				gap: 1em;
+				margin: 3em 0 1.5em;
+				padding: 1.1em 1.25em;
+				background: var(--bg-elevated);
+				border: 1px solid rgb(var(--border));
+				border-radius: var(--radius-lg);
+			}
+			.author-box img {
+				width: 64px;
+				height: 64px;
+				border-radius: 50%;
+				object-fit: cover;
+				flex-shrink: 0;
+			}
+			.author-box p {
+				margin: 0;
+				font-size: 0.85rem;
+				line-height: 1.55;
+				color: rgb(var(--text-muted));
+			}
+			.author-box strong {
+				color: rgb(var(--text));
+			}
+			.post-nav {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 1em;
+				margin-top: 1em;
+			}
+			.post-nav a {
+				display: block;
+				padding: 0.85em 1em;
+				border: 1px solid rgb(var(--border));
+				border-radius: var(--radius);
+				font-size: 0.88rem;
+				line-height: 1.4;
+				color: rgb(var(--text));
+			}
+			.post-nav a:hover {
+				border-color: var(--accent);
+			}
+			.post-nav span {
+				display: block;
+				font-size: 0.75rem;
+				color: rgb(var(--text-muted));
+				margin-bottom: 0.2em;
+			}
+			.post-nav .next {
+				grid-column: 2;
+				text-align: right;
+			}
+			@media (max-width: 560px) {
+				.post-nav {
+					grid-template-columns: 1fr;
+				}
+				.post-nav .next {
+					grid-column: 1;
+				}
 			}
 		</style>
 	</head>
@@ -60,25 +178,73 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 		<Header />
 		<main>
 			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
+				{
+					heroImage && (
+						<div class="hero-image">
+							<Image width={1020} height={510} src={heroImage} alt="" loading="eager" fetchpriority="high" />
 						</div>
+					)
+				}
+				<div class="prose">
+					{!page && <a class="back-link" href="/blog/">← All posts</a>}
+					<div class="title">
+						{
+							!page && pubDate && (
+								<div class="date">
+									<FormattedDate date={pubDate} />
+									{updatedDate && (
+										<div class="last-updated-on">
+											Last updated on <FormattedDate date={updatedDate} />
+										</div>
+									)}
+								</div>
+							)
+						}
 						<h1>{title}</h1>
+						{
+							!page && tags.length > 0 && (
+								<ul class="post-tags" aria-label="Tags">
+									{tags.map((tag) => (
+										<li>
+											<a class="tag" href={`/blog/#${tag.toLowerCase().replace(/\s+/g, '-')}`}>{tag}</a>
+										</li>
+									))}
+								</ul>
+							)
+						}
 						<hr />
 					</div>
 					<slot />
+					{
+						!page && (
+							<>
+								<aside class="author-box" aria-label="About the author">
+									<Image src={ProfileImage} alt="" width={64} height={64} densities={[1, 2]} />
+									<p>
+										<strong>Oscar Chen</strong> is a software engineer in Calgary who writes about Django, Postgres, web
+										security and the occasional hardware project. <a href="/about/">More about me</a> or{' '}
+										<a href="/contact/">get in touch</a>.
+									</p>
+								</aside>
+								{(prev || next) && (
+									<nav class="post-nav" aria-label="More posts">
+										{prev && (
+											<a class="prev" href={`/blog/${prev.id}/`} rel="prev">
+												<span>← Newer</span>
+												{prev.title}
+											</a>
+										)}
+										{next && (
+											<a class="next" href={`/blog/${next.id}/`} rel="next">
+												<span>Older →</span>
+												{next.title}
+											</a>
+										)}
+									</nav>
+								)}
+							</>
+						)
+					}
 				</div>
 			</article>
 		</main>

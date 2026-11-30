@@ -3,11 +3,11 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { memories } from '../data/memories';
-import { SITE_TITLE } from '../consts';
+import { SITE_NAME } from '../consts';
 
-const pageTitle = `Memories | ${SITE_TITLE}`;
+const pageTitle = `Memories | ${SITE_NAME}`;
 const pageDescription =
-	"A bento-style collection of video memories — moments worth revisiting.";
+	"Family, hiking and adventure clips from Oscar Chen: moments worth revisiting.";
 ---
 
 <!doctype html>
@@ -76,6 +76,41 @@ const pageDescription =
 				flex: 1;
 				min-height: 0;
 				background: #0d1117;
+			}
+
+			.yt-facade {
+				position: absolute;
+				inset: 0;
+				display: block;
+				cursor: pointer;
+			}
+
+			.yt-facade img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				border-radius: 0;
+				opacity: 0.85;
+				transition: opacity 0.2s ease;
+			}
+
+			.yt-facade:hover img,
+			.yt-facade:focus-visible img {
+				opacity: 1;
+			}
+
+			.yt-facade .play {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+				opacity: 0.9;
+				transition: opacity 0.2s ease;
+			}
+
+			.yt-facade:hover .play {
+				opacity: 1;
 			}
 
 			.embed-wrap iframe {
@@ -169,14 +204,25 @@ const pageDescription =
 						>
 							<header>{clip.title}</header>
 							<div class="embed-wrap">
-								<iframe
-									src={`https://www.youtube-nocookie.com/embed/${clip.youtubeId}?rel=0`}
-									title={clip.title}
-									allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-									allowfullscreen
-									loading="lazy"
-									referrerpolicy="strict-origin-when-cross-origin"
-								/>
+								<a
+									class="yt-facade"
+									href={`https://www.youtube.com/watch?v=${clip.youtubeId}`}
+									data-id={clip.youtubeId}
+									data-title={clip.title}
+								>
+									<img
+										src={`https://i.ytimg.com/vi/${clip.youtubeId}/hqdefault.jpg`}
+										alt=""
+										loading="lazy"
+										decoding="async"
+										width="480"
+										height="360"
+									/>
+									<span class="play" aria-hidden="true">
+										<svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
+									</span>
+									<span class="sr-only">Play video: {clip.title}</span>
+								</a>
 							</div>
 						</article>
 					))
@@ -184,5 +230,21 @@ const pageDescription =
 			</div>
 		</main>
 		<Footer />
+		<script>
+			document.querySelectorAll<HTMLAnchorElement>('.yt-facade').forEach((link) => {
+				link.addEventListener('click', (e) => {
+					e.preventDefault();
+					const iframe = document.createElement('iframe');
+					iframe.src = `https://www.youtube-nocookie.com/embed/${link.dataset.id}?rel=0&autoplay=1`;
+					iframe.title = link.dataset.title ?? 'YouTube video';
+					iframe.allow =
+						'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+					iframe.allowFullscreen = true;
+					iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+					link.replaceWith(iframe);
+					iframe.focus();
+				});
+			});
+		</script>
 	</body>
 </html>

@@ -1,0 +1,33 @@
+# robots.txt for oscarchen.ca
+#
+# Everything on this site is public and may be crawled.
+# AI search and assistant fetchers are welcome so answers can cite this site.
+# AI training crawlers are also allowed. To opt out of model training,
+# change "Allow: /" to "Disallow: /" in the training block below.
+
+# Search engines, AI search indexes and user-triggered AI fetchers
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# AI model training crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://oscarchen.ca/sitemap-index.xml

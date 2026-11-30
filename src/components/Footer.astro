@@ -1,13 +1,19 @@
 ---
+import { SOCIAL_LINKS } from '../consts';
 const today = new Date();
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Oscar Chen. All rights reserved.
-	<p class="footer-location">Calgary, Alberta, Canada.</p>
+	<nav class="footer-links" aria-label="Footer">
+		<a href="/blog/">Blog</a>
+		<a href="/about/">About</a>
+		<a href="/memories/">Memories</a>
+		<a href="/contact/">Contact</a>
+		<a href="/rss.xml">RSS</a>
+	</nav>
 	<div class="social-links">
-		<a href="https://mastodon.social/@oscarchen" target="_blank">
-			<span class="sr-only">Follow Oscar on Mastodon</span>
+		<a href={SOCIAL_LINKS.mastodon} target="_blank" rel="me noopener">
+			<span class="sr-only">Oscar on Mastodon (opens in new tab)</span>
 			<svg
 				viewBox="0 0 16 16"
 				aria-hidden="true"
@@ -20,8 +26,8 @@ const today = new Date();
 				></path></svg
 			>
 		</a>
-		<a href="https://github.com/oscarychen" target="_blank">
-			<span class="sr-only">Go to Oscar's GitHub repo</span>
+		<a href={SOCIAL_LINKS.github} target="_blank" rel="me noopener">
+			<span class="sr-only">Oscar on GitHub (opens in new tab)</span>
 			<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github"
 				><path
 					fill="currentColor"
@@ -30,6 +36,7 @@ const today = new Date();
 			>
 		</a>
 	</div>
+	<p class="footer-copy">&copy; {today.getFullYear()} Oscar Chen · Calgary, Alberta, Canada</p>
 </footer>
 <style>
 	footer {
@@ -39,14 +46,35 @@ const today = new Date();
 		text-align: center;
 		font-size: 0.9em;
 	}
-	.footer-location {
-		margin: 0.75em 0 0;
+	footer {
+		border-top: 1px solid rgb(var(--border));
+	}
+	.footer-links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25em 0.5em;
+	}
+	.footer-links a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 0.6em;
+		color: rgb(var(--text-muted));
+		text-decoration: none;
+	}
+	.footer-links a:hover {
+		color: var(--accent);
+	}
+	.footer-copy {
+		margin: 1.5em 0 0;
+		font-size: 0.85em;
 	}
 	.social-links {
 		display: flex;
 		justify-content: center;
 		gap: 1em;
-		margin-top: 1.5em;
+		margin-top: 1em;
 	}
 	.social-links a {
 		text-decoration: none;
