@@ -4,21 +4,84 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { SITE_NAME, SITE_URL } from '../../consts';
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+
+const slug = (tag: string) => tag.toLowerCase().replace(/\s+/g, '-');
+const tagCounts = new Map<string, number>();
+for (const post of posts) for (const tag of post.data.tags) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+const description =
+	'Articles and notes by Oscar Chen on Django, PostgreSQL, web security, Python tooling, API performance and hobby hardware projects.';
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Blog',
+	url: `${SITE_URL}/blog/`,
+	name: `${SITE_NAME}'s blog`,
+	description,
+	author: { '@id': `${SITE_URL}/#person` },
+	blogPost: posts.map((post) => ({
+		'@type': 'BlogPosting',
+		headline: post.data.title,
+		url: `${SITE_URL}/blog/${post.id}/`,
+		datePublished: post.data.pubDate.toISOString(),
+	})),
+};
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={`Blog | ${SITE_NAME}`} description={description} jsonLd={jsonLd} />
 		<style>
 			main {
 				width: 720px;
 				max-width: calc(100% - 2em);
+			}
+			.blog-header h1 {
+				font-size: 2rem;
+				margin-bottom: 0.2em;
+			}
+			.blog-header p {
+				color: rgb(var(--text-muted));
+				font-size: 0.95rem;
+				margin: 0 0 1.25em;
+			}
+			.tag-filter {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5em;
+				margin: 0 0 2em;
+				padding: 0;
+				list-style: none;
+			}
+			.tag-filter a {
+				display: inline-flex;
+				align-items: center;
+				min-height: 36px;
+				padding: 0 0.8em;
+				font-size: 0.8rem;
+				border: 1px solid rgb(var(--border));
+				border-radius: 999px;
+				color: rgb(var(--text-muted));
+			}
+			.tag-filter a:hover {
+				color: var(--accent);
+				border-color: var(--accent);
+			}
+			.tag-filter a[aria-current='true'] {
+				background: var(--accent);
+				border-color: var(--accent);
+				color: var(--on-accent);
+			}
+			.tag-filter .count {
+				margin-left: 0.35em;
+				opacity: 0.7;
 			}
 			.blog-list {
 				list-style: none;
@@ -26,76 +89,119 @@ const posts = (await getCollection('blog')).sort(
 				padding: 0;
 			}
 			.blog-list li {
-				padding: 0;
+				padding: 1.5em 0;
+				border-top: 1px solid rgb(var(--border));
 			}
-			.blog-list li:last-child {
-				padding-bottom: 0;
+			.blog-list li[hidden] {
+				display: none;
 			}
 			.post-link {
 				text-decoration: none;
 				display: block;
-				transition: color 0.2s ease;
-			}
-			.post-link:hover .post-title,
-			.post-link:hover .post-date {
-				color: var(--accent);
 			}
 			.post-title {
-				margin: 0 0 0.5em;
-				font-size: 1.5em;
+				margin: 0 0 0.35em;
+				font-size: 1.35rem;
 				font-weight: 700;
 				color: rgb(var(--text));
-				text-decoration: underline;
-				text-underline-offset: 0.2em;
+				transition: color 0.15s ease;
+			}
+			.post-link:hover .post-title {
+				color: var(--accent);
 			}
 			.post-description {
-				margin: 0 0 0.5em;
-				font-size: 0.95em;
+				margin: 0 0 0.6em;
+				font-size: 0.92rem;
 				line-height: 1.6;
 				color: rgb(var(--text-muted));
 			}
-			.post-date {
+			.post-meta {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.4em 0.6em;
 				margin: 0;
-				font-size: 0.9em;
+				font-size: 0.82rem;
 				color: rgb(var(--text-muted));
 			}
-			.separator {
-				margin: 2em 0;
-				color: #4a9b8e;
+			.note-label {
+				font-size: 0.7rem;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				padding: 0.1em 0.5em;
+				border: 1px solid rgb(var(--border));
+				border-radius: 4px;
 			}
-			.wave-separator {
-				display: block;
-				width: 100%;
-				height: 16px;
+			@media (max-width: 720px) {
+				.blog-header h1 {
+					font-size: 1.7rem;
+				}
+				.post-title {
+					font-size: 1.15rem;
+				}
 			}
 		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
+			<header class="blog-header">
+				<h1>Blog</h1>
+				<p>Articles and short notes on Django, Postgres, web security, tooling and hobby projects.</p>
+			</header>
+			<nav aria-label="Filter posts by topic">
+				<ul class="tag-filter">
+					<li><a href="#all" data-tag="all">All<span class="count">{posts.length}</span></a></li>
+					{
+						tags.map(([tag, count]) => (
+							<li>
+								<a href={`#${slug(tag)}`} data-tag={slug(tag)}>
+									{tag}
+									<span class="count">{count}</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
 			<ul class="blog-list">
 				{
-					posts.map((post, i) => (
-						<li>
-							{i > 0 && (
-								<div class="separator" aria-hidden="true">
-									<svg class="wave-separator" viewBox="0 0 400 16" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-										<path d="M0,8 C50,0 100,16 150,8 C200,0 250,16 300,8 C350,0 400,16 400,8" stroke="currentColor" fill="none" stroke-width="2" />
-									</svg>
-								</div>
-							)}
+					posts.map((post) => (
+						<li data-tags={post.data.tags.map(slug).join(' ')}>
 							<a href={`/blog/${post.id}/`} class="post-link">
 								<h2 class="post-title">{post.data.title}</h2>
-								{post.data.description && (
-									<p class="post-description">{post.data.description}</p>
-								)}
-								<p class="post-date">— <FormattedDate date={post.data.pubDate} /></p>
+								<p class="post-description">{post.data.description}</p>
 							</a>
+							<p class="post-meta">
+								<FormattedDate date={post.data.pubDate} />
+								{post.data.note && <span class="note-label">Note</span>}
+								{post.data.tags.map((tag) => (
+									<span class="tag">{tag}</span>
+								))}
+							</p>
 						</li>
 					))
 				}
 			</ul>
 		</main>
 		<Footer />
+		<script>
+			const links = document.querySelectorAll<HTMLAnchorElement>('.tag-filter a');
+			const items = document.querySelectorAll<HTMLLIElement>('.blog-list li');
+
+			function apply() {
+				const tag = decodeURIComponent(location.hash.slice(1)) || 'all';
+				const known = [...links].some((a) => a.dataset.tag === tag);
+				const active = known ? tag : 'all';
+				links.forEach((a) => a.setAttribute('aria-current', String(a.dataset.tag === active)));
+				items.forEach((li) => {
+					li.hidden = active !== 'all' && !(li.dataset.tags ?? '').split(' ').includes(active);
+				});
+			}
+
+			window.addEventListener('hashchange', apply);
+			apply();
+		</script>
 	</body>
 </html>

@@ -1,7 +1,9 @@
 ---
 title: "Setting up SSH for Git"
-description: ""
+description: "Generate an SSH key, configure ~/.ssh/config and add the key to GitHub, plus per-repository deploy keys and signed commits."
 pubDate: "Aug 15 2019"
+tags: ["Git", "Tooling"]
+note: true
 ---
 
 ## General set-up for Git/Github account

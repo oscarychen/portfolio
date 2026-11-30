@@ -2,6 +2,7 @@
 title: "Automating aquarium water changing"
 description: "DIY automated aquarium water changer using Arduino"
 pubDate: "Oct 31 2017"
+tags: ["Arduino", "Hardware"]
 ---
 
 An aquarium is one of the most interesting additions to the home & office environment. However it can be laborious to maintain. A weekly/bi-weekly water change schedule is likely necessary in most aquariums to keep harmful toxin concentrations low. Water changes happen to be one of the most time-consuming tasks related to owning an aquarium, and can also be messy. In this article, I will discuss the various aspects of building a water management system, from a process control perspective, as well as the hardware and software aspects. This system is capable of maintaining a constant water level and replacing the water in the aquarium without any human intervention. Since it was put into operation over three months ago in my home, I have not done a single manual water change, and all my fishes - neon tetras, various guppies, and an otocinclus catfish - are well and alive.

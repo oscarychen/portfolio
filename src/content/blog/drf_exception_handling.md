@@ -2,6 +2,7 @@
 title: "Exception handling in Django REST Framework"
 description: "Centralized exception handling in a very opinionated framework"
 pubDate: "Apr 16 2022"
+tags: ["Django"]
 ---
 
 In Django REST Framework views (this includes anything that might be called from a view), anytime when an exception occurs it will get handled by the framework.

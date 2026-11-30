@@ -1,7 +1,9 @@
 ---
 title: "Removing files from Git commit history"
-description: ""
+description: "Purge large or sensitive files from every commit with BFG Repo-Cleaner, then clean up and force-push the repository."
 pubDate: "Sep 30 2021"
+tags: ["Git", "Tooling"]
+note: true
 ---
 
 Clone a fresh copy of the repository using ssh and `--mirror` flag

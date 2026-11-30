@@ -1,7 +1,8 @@
 ---
 title: "Web security: Cross site scripting (XSS)"
-description: ""
+description: "What cross-site scripting is, the difference between reflected and stored XSS, and how to defend against injected scripts."
 pubDate: "Dec 9 2021"
+tags: ["Web security"]
 ---
 
 ## What is XSS?

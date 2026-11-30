@@ -13,7 +13,7 @@ export const projects: Project[] = [
     name: "Calgary Hiking Club",
     description: "Group hikes in the Rockies and foothills around Calgary, with carpools to the trailhead, a chat for each hike, and safety check-ins that alert emergency contacts",
     date: "2026",
-    image: "https://calgaryhiking.club/favicon.svg",
+    image: "/images/calgary-hiking-club.svg",
     url: "https://calgaryhiking.club",
     tags: ["Community", "Carpooling", "Safety check-in"],
   },
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     date: "2017",
     image: "/images/exchange-2.svg",
     repo: "https://github.com/oscarychen/ArduinoWaterChanger",
-    url: "/blog/arduino_aquarium_water_changer",
+    url: "/blog/arduino_aquarium_water_changer/",
     tags: ["Arduino", "Automation"],
   },
 ];

@@ -1,7 +1,8 @@
 ---
 title: "Web security: Cross site request forgery (CSRF)"
-description: ""
+description: "How cross-site request forgery works, why the Referer header is not enough, and how SameSite cookies and CSRF tokens prevent it."
 pubDate: "Dec 9 2021"
+tags: ["Web security"]
 ---
 
 ## Session Hijacking

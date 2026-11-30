@@ -2,6 +2,7 @@
 title: "Django custom lookups"
 description: "Custom re-usable query look up for Django ORM"
 pubDate: "Dec 4 2021"
+tags: ["Django"]
 ---
 
 _This article is based on my [Stackoverflow answer](https://stackoverflow.com/a/68156520/10856743) - Django query lookup 'startswith' on table fields._

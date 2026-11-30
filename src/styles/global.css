@@ -1,5 +1,5 @@
 /*
-  Dark theme - modern, minimal aesthetic
+  Dark theme by default, with a light palette for readers who prefer it.
  */
 
 :root {
@@ -21,6 +21,31 @@
   --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 1px rgba(var(--border), 0.5);
   --radius: 8px;
   --radius-lg: 12px;
+  --on-accent: #0d1117;
+  --marker-bg: #2a3442;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --accent: #0b63ce;
+    --accent-hover: #084c9e;
+    --accent-muted: rgba(11, 99, 206, 0.1);
+    --bg: #f7f9fb;
+    --bg-elevated: #ffffff;
+    --bg-muted: #eef2f6;
+    --text: 28, 35, 45;
+    --text-muted: 84, 94, 108;
+    --text-faint: 110, 118, 129;
+    --border: 216, 222, 230;
+    --black: 28, 35, 45;
+    --gray: 84, 94, 108;
+    --gray-light: 216, 222, 230;
+    --gray-dark: 28, 35, 45;
+    --box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), 0 0 1px rgba(15, 23, 42, 0.2);
+    --on-accent: #ffffff;
+    --marker-bg: #dde4ec;
+    color-scheme: light;
+  }
 }
 body {
   font-family: "Fira Sans", sans-serif;
@@ -85,7 +110,53 @@ p {
   margin-bottom: 1em;
 }
 .prose p {
-  margin-bottom: 2em;
+  margin-bottom: 1.25em;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 0.5em 1.1em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.button-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.button-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
+}
+.button-secondary {
+  background: transparent;
+  color: var(--accent);
+}
+.button-secondary:hover {
+  background: var(--accent-muted);
+}
+.tag {
+  display: inline-block;
+  padding: 0.15em 0.55em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.6;
+  background: var(--accent-muted);
+  border-radius: 4px;
+  color: var(--accent);
+  white-space: nowrap;
 }
 textarea {
   width: 100%;
@@ -115,7 +186,7 @@ pre {
   background-color: var(--bg-elevated);
   border: 1px solid rgb(var(--border));
   overflow-x: auto;
-  font-size: 0.7em;
+  font-size: 0.75em;
   font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
 }
 pre > code {
@@ -141,6 +212,20 @@ hr {
   }
   main {
     padding: 1em;
+  }
+  pre {
+    /* keep code at ~14px on phones */
+    font-size: 0.78em;
+    padding: 1em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

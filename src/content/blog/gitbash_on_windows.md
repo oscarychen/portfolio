@@ -1,7 +1,9 @@
 ---
 title: "Setting up Gitbash, Terminal on Windows"
-description: ""
+description: "Set up Git Bash on Windows to use Anaconda Python, plus a fix for the Django createsuperuser TTY error."
 pubDate: "Jul 16 2020"
+tags: ["Tooling"]
+note: true
 ---
 
 ## Using Python from Anaconda:

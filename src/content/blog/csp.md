@@ -2,6 +2,7 @@
 title: "Web security: Content security policy"
 description: "Some notes on a security policy that is a pain in the butt to set up for SPA that will fail you security audit without"
 pubDate: "Dec 9 2021"
+tags: ["Web security"]
 ---
 
 CSP limits our site from making requests to other sites, controls what resources the page is allowed to load. It limits the damage even if malicious code is running in a user's browser within our site's context.
