@@ -8,7 +8,15 @@ export interface Project {
   tags?: string[];
 }
 
-export const projects: Project[] = [  
+export const projects: Project[] = [
+  {
+    name: "Calgary Hiking Club",
+    description: "Group hikes in the Rockies and foothills around Calgary, with carpools to the trailhead, a chat for each hike, and safety check-ins that alert emergency contacts",
+    date: "2026",
+    image: "https://calgaryhiking.club/favicon.svg",
+    url: "https://calgaryhiking.club",
+    tags: ["Community", "Carpooling", "Safety check-in"],
+  },
   {
     name: "PotatoRun",
     description: "Resource scheduling and reservation management system",
