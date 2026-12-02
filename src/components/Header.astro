@@ -36,10 +36,15 @@ import HeaderLink from './HeaderLink.astro';
 </header>
 <style>
 	header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
 		margin: 0;
 		padding: 0 1.5em;
-		background: var(--bg);
-		border-bottom: 1px solid rgb(var(--border));
+		background: var(--header-bg);
+		-webkit-backdrop-filter: saturate(160%) blur(12px);
+		backdrop-filter: saturate(160%) blur(12px);
+		box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12), 0 4px 16px -8px rgba(0, 0, 0, 0.35);
 	}
 	.brand {
 		font-size: 1rem;
@@ -65,21 +70,24 @@ import HeaderLink from './HeaderLink.astro';
 	.internal-links :global(a) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 48px;
-		padding: 0 0.6em;
-		font-size: 0.9rem;
-		letter-spacing: 0.04em;
+		min-height: 40px;
+		margin: 6px 0;
+		padding: 0 0.75em;
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0.06em;
 		color: rgb(var(--text-muted));
-		border-bottom: 2px solid transparent;
+		border-radius: 999px;
 		text-decoration: none;
-		transition: color 0.15s ease, border-color 0.15s ease;
+		transition: color var(--duration) var(--ease), background var(--duration) var(--ease);
 	}
 	.internal-links :global(a:hover) {
 		color: rgb(var(--text));
+		background: var(--bg-muted);
 	}
 	.internal-links :global(a.active) {
 		color: var(--accent);
-		border-bottom-color: var(--accent);
+		background: var(--accent-muted);
 	}
 	.social-links,
 	.social-links a {
@@ -108,8 +116,7 @@ import HeaderLink from './HeaderLink.astro';
 			padding: 0 1em;
 		}
 		.internal-links :global(a) {
-			padding: 0 0.5em;
-			font-size: 0.9rem;
+			padding: 0 0.6em;
 		}
 	}
 	@media (max-width: 400px) {

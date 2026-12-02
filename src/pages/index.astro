@@ -55,13 +55,13 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 				grid-template-columns: minmax(0, 1fr) auto;
 				align-items: center;
 				gap: 2.5em;
-				margin: 1em 0 3.5em;
+				margin: 1.5em 0 var(--space-8);
 			}
 
 			.hero-text h1 {
-				font-size: 2.4rem;
+				font-size: 2.75rem;
 				margin: 0 0 0.25em;
-				letter-spacing: -0.01em;
+				letter-spacing: -0.025em;
 			}
 
 			.hero-name {
@@ -115,7 +115,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 				object-fit: cover;
 				border-radius: 50%;
 				background: var(--bg-elevated);
-				box-shadow: 0 0 0 6px var(--accent-muted);
+				box-shadow: 0 0 0 6px var(--bg-elevated), var(--shadow-lg);
 			}
 
 			@media (max-width: 720px) {
@@ -134,7 +134,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 					height: 140px;
 				}
 				.hero-text h1 {
-					font-size: 1.9rem;
+					font-size: 2.1rem;
 				}
 				.hero-tagline {
 					font-size: 1rem;
@@ -151,7 +151,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 
 			/* ---------- Section headings ---------- */
 			.section {
-				margin-top: 3.5em;
+				margin-top: var(--space-8);
 			}
 			.section-head {
 				display: flex;
@@ -161,11 +161,12 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 				margin-bottom: 1.25em;
 			}
 			.section-head h2 {
-				font-size: 1.5rem;
+				font-size: 1.6rem;
 				margin: 0;
 			}
 			.section-head a {
 				font-size: 0.85rem;
+				font-weight: 500;
 				white-space: nowrap;
 			}
 
@@ -184,7 +185,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 				top: 8px;
 				bottom: 8px;
 				width: 2px;
-				background: rgb(var(--border));
+				background: linear-gradient(to bottom, rgb(var(--border)), rgb(var(--border)) 85%, transparent);
 			}
 
 			.timeline-item {
@@ -206,7 +207,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 				margin-top: 0.85em;
 				border-radius: 50%;
 				background: #fff;
-				box-shadow: 0 0 0 4px var(--bg);
+				box-shadow: 0 0 0 4px var(--bg), var(--shadow-md);
 				overflow: hidden;
 			}
 
@@ -224,16 +225,17 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 			}
 
 			.project-card {
-				padding: 0.9em 1.15em 1em;
+				padding: 1.05em 1.3em 1.1em;
 				background: var(--bg-elevated);
-				border: 1px solid rgb(var(--border));
 				border-radius: var(--radius-lg);
-				transition: border-color 0.15s ease;
+				box-shadow: var(--shadow-sm);
+				transition: box-shadow var(--duration) var(--ease), transform var(--duration) var(--ease);
 			}
 
 			.project-card:hover,
 			.project-card:focus-within {
-				border-color: var(--accent);
+				box-shadow: var(--shadow-md);
+				transform: translateY(-2px);
 			}
 
 			.project-head {
@@ -245,7 +247,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 			}
 
 			.project-card h3 {
-				font-size: 1.05rem;
+				font-size: 1.1rem;
 				margin: 0;
 			}
 
@@ -259,12 +261,13 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 
 			.project-date {
 				font-size: 0.78rem;
-				color: rgb(var(--text-muted));
+				color: rgb(var(--text-faint));
+				font-variant-numeric: tabular-nums;
 				white-space: nowrap;
 			}
 
 			.project-description {
-				margin: 0.35em 0 0.6em;
+				margin: 0.4em 0 0.8em;
 				font-size: 0.88rem;
 				line-height: 1.55;
 				color: rgb(var(--text-muted));
@@ -291,6 +294,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 				display: flex;
 				gap: 1em;
 				font-size: 0.82rem;
+				font-weight: 500;
 			}
 
 			.project-links a {
@@ -324,7 +328,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 			.post-grid {
 				display: grid;
 				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: 1em;
+				gap: 1.25em;
 				list-style: none;
 				margin: 0;
 				padding: 0;
@@ -334,24 +338,30 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 				display: flex;
 				flex-direction: column;
 				height: 100%;
-				padding: 1em 1.15em;
+				padding: 1.25em 1.3em;
 				background: var(--bg-elevated);
-				border: 1px solid rgb(var(--border));
 				border-radius: var(--radius-lg);
+				box-shadow: var(--shadow-sm);
 				color: rgb(var(--text));
 				text-decoration: none;
-				transition: border-color 0.15s ease;
+				transition: box-shadow var(--duration) var(--ease), transform var(--duration) var(--ease);
 				box-sizing: border-box;
 			}
 
 			.post-card:hover {
-				border-color: var(--accent);
+				box-shadow: var(--shadow-md);
+				transform: translateY(-2px);
 				color: rgb(var(--text));
 			}
 
+			.post-card:hover h3 {
+				color: var(--accent);
+			}
+
 			.post-card h3 {
-				font-size: 1rem;
-				margin: 0 0 0.4em;
+				font-size: 1.05rem;
+				margin: 0 0 0.5em;
+				transition: color var(--duration) var(--ease);
 			}
 
 			.post-card p {
@@ -364,7 +374,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 
 			.post-card .post-date {
 				font-size: 0.78rem;
-				color: rgb(var(--text-muted));
+				color: rgb(var(--text-faint));
 			}
 
 			@media (max-width: 900px) {
