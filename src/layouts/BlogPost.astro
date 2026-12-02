@@ -67,8 +67,7 @@ const pageTitle = `${title} | ${SITE_NAME}`;
 				display: block;
 				margin: 0 auto;
 				border-radius: var(--radius-lg);
-				box-shadow: var(--box-shadow);
-				border: 1px solid rgb(var(--border));
+				box-shadow: var(--shadow-lg);
 			}
 			.prose {
 				width: 720px;
@@ -85,12 +84,12 @@ const pageTitle = `${title} | ${SITE_NAME}`;
 			}
 			.title {
 				margin-bottom: 1em;
-				padding: 0.5em 0 0;
+				padding: 1em 0 0;
 				text-align: center;
 			}
 			.title h1 {
-				margin: 0 0 0.4em 0;
-				line-height: 1.2;
+				margin: 0 0 0.5em 0;
+				line-height: 1.15;
 			}
 			.date {
 				margin-bottom: 0.5em;
@@ -114,10 +113,10 @@ const pageTitle = `${title} | ${SITE_NAME}`;
 				align-items: center;
 				gap: 1em;
 				margin: 3em 0 1.5em;
-				padding: 1.1em 1.25em;
+				padding: 1.25em 1.4em;
 				background: var(--bg-elevated);
-				border: 1px solid rgb(var(--border));
 				border-radius: var(--radius-lg);
+				box-shadow: var(--shadow-sm);
 			}
 			.author-box img {
 				width: 64px;
@@ -143,15 +142,21 @@ const pageTitle = `${title} | ${SITE_NAME}`;
 			}
 			.post-nav a {
 				display: block;
-				padding: 0.85em 1em;
-				border: 1px solid rgb(var(--border));
-				border-radius: var(--radius);
+				padding: 0.95em 1.15em;
+				background: var(--bg-elevated);
+				border-radius: var(--radius-lg);
+				box-shadow: var(--shadow-sm);
 				font-size: 0.88rem;
+				font-weight: 500;
 				line-height: 1.4;
 				color: rgb(var(--text));
+				transition: box-shadow var(--duration) var(--ease), transform var(--duration) var(--ease),
+					color var(--duration) var(--ease);
 			}
 			.post-nav a:hover {
-				border-color: var(--accent);
+				color: var(--accent);
+				box-shadow: var(--shadow-md);
+				transform: translateY(-2px);
 			}
 			.post-nav span {
 				display: block;

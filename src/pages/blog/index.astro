@@ -44,19 +44,19 @@ const jsonLd = {
 				max-width: calc(100% - 2em);
 			}
 			.blog-header h1 {
-				font-size: 2rem;
-				margin-bottom: 0.2em;
+				font-size: 2.4rem;
+				margin-bottom: 0.25em;
 			}
 			.blog-header p {
 				color: rgb(var(--text-muted));
 				font-size: 0.95rem;
-				margin: 0 0 1.25em;
+				margin: 0 0 1.5em;
 			}
 			.tag-filter {
 				display: flex;
 				flex-wrap: wrap;
 				gap: 0.5em;
-				margin: 0 0 2em;
+				margin: 0 0 2.5em;
 				padding: 0;
 				list-style: none;
 			}
@@ -66,17 +66,20 @@ const jsonLd = {
 				min-height: 36px;
 				padding: 0 0.8em;
 				font-size: 0.8rem;
-				border: 1px solid rgb(var(--border));
+				font-weight: 500;
+				background: var(--bg-elevated);
 				border-radius: 999px;
+				box-shadow: var(--shadow-sm);
 				color: rgb(var(--text-muted));
+				transition: color var(--duration) var(--ease), background var(--duration) var(--ease),
+					box-shadow var(--duration) var(--ease);
 			}
 			.tag-filter a:hover {
-				color: var(--accent);
-				border-color: var(--accent);
+				color: rgb(var(--text));
+				box-shadow: var(--shadow-md);
 			}
 			.tag-filter a[aria-current='true'] {
 				background: var(--accent);
-				border-color: var(--accent);
 				color: var(--on-accent);
 			}
 			.tag-filter .count {
@@ -84,13 +87,22 @@ const jsonLd = {
 				opacity: 0.7;
 			}
 			.blog-list {
+				display: grid;
+				gap: var(--space-2);
 				list-style: none;
-				margin: 0;
+				/* rows bleed into the gutter so their text lines up with the heading */
+				margin: 0 calc(-1 * var(--space-5));
 				padding: 0;
 			}
 			.blog-list li {
-				padding: 1.5em 0;
-				border-top: 1px solid rgb(var(--border));
+				padding: 1.25em var(--space-5);
+				border-radius: var(--radius-lg);
+				transition: background var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+			}
+			.blog-list li:hover,
+			.blog-list li:focus-within {
+				background: var(--bg-elevated);
+				box-shadow: var(--shadow-md);
 			}
 			.blog-list li[hidden] {
 				display: none;
@@ -101,8 +113,8 @@ const jsonLd = {
 			}
 			.post-title {
 				margin: 0 0 0.35em;
-				font-size: 1.35rem;
-				font-weight: 700;
+				font-size: 1.3rem;
+				font-weight: 600;
 				color: rgb(var(--text));
 				transition: color 0.15s ease;
 			}
@@ -122,7 +134,7 @@ const jsonLd = {
 				gap: 0.4em 0.6em;
 				margin: 0;
 				font-size: 0.82rem;
-				color: rgb(var(--text-muted));
+				color: rgb(var(--text-faint));
 			}
 			.note-label {
 				font-size: 0.7rem;
@@ -130,7 +142,8 @@ const jsonLd = {
 				text-transform: uppercase;
 				letter-spacing: 0.05em;
 				padding: 0.1em 0.5em;
-				border: 1px solid rgb(var(--border));
+				background: var(--bg-muted);
+				color: rgb(var(--text-muted));
 				border-radius: 4px;
 			}
 			@media (max-width: 720px) {
@@ -139,6 +152,12 @@ const jsonLd = {
 				}
 				.post-title {
 					font-size: 1.15rem;
+				}
+				.blog-list {
+					margin: 0 calc(-1 * var(--space-4));
+				}
+				.blog-list li {
+					padding: 1.1em var(--space-4);
 				}
 			}
 		</style>
