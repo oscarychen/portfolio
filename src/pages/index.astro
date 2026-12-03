@@ -59,7 +59,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 			}
 
 			.hero-text h1 {
-				font-size: 2.75rem;
+				font-size: var(--text-2xl);
 				margin: 0 0 0.25em;
 				letter-spacing: -0.025em;
 			}
@@ -69,7 +69,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 			}
 
 			.hero-tagline {
-				font-size: 1.1rem;
+				font-size: var(--text-lg);
 				font-weight: 500;
 				color: rgb(var(--text));
 				margin: 0 0 1em;
@@ -95,7 +95,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 			}
 
 			.hero-summary {
-				font-size: 0.95rem;
+				font-size: var(--text-base);
 				line-height: 1.65;
 				color: rgb(var(--text-muted));
 				margin: 0 0 1.5em;
@@ -137,7 +137,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 					font-size: 2.1rem;
 				}
 				.hero-tagline {
-					font-size: 1rem;
+					font-size: var(--text-base);
 					min-height: 3lh;
 				}
 				.hero-summary {
@@ -161,11 +161,11 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 				margin-bottom: 1.25em;
 			}
 			.section-head h2 {
-				font-size: 1.6rem;
+				font-size: var(--text-xl);
 				margin: 0;
 			}
 			.section-head a {
-				font-size: 0.85rem;
+				font-size: var(--text-sm);
 				font-weight: 500;
 				white-space: nowrap;
 			}
@@ -206,22 +206,42 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 				height: 44px;
 				margin-top: 0.85em;
 				border-radius: 50%;
-				background: #fff;
+				/* same surface as the cards, so the markers read as part of the list in both themes */
+				background: var(--bg-elevated);
 				box-shadow: 0 0 0 4px var(--bg), var(--shadow-md);
 				overflow: hidden;
 			}
 
-			.timeline-marker img {
-				width: 80%;
-				height: 80%;
-				object-fit: contain;
-				border-radius: 0;
+			/* shown when a project has no logo, or its logo fails to load */
+			.marker-initial {
+				font-size: var(--text-lg);
+				font-weight: 600;
+				line-height: 1;
+				color: rgb(var(--text-muted));
 			}
 
-			.timeline-marker svg {
-				width: 20px;
-				height: 20px;
-				color: #30363d;
+			.timeline-marker img,
+			.marker-icon {
+				position: absolute;
+				inset: 0;
+				margin: auto;
+			}
+
+			.timeline-marker img {
+				width: 72%;
+				height: 72%;
+				object-fit: contain;
+				border-radius: 0;
+				background: var(--bg-elevated);
+			}
+
+			/* single-colour glyphs are drawn through a mask so they take the theme's text colour */
+			.marker-icon {
+				width: 22px;
+				height: 22px;
+				background: rgb(var(--text-muted));
+				-webkit-mask: var(--icon) center / contain no-repeat;
+				mask: var(--icon) center / contain no-repeat;
 			}
 
 			.project-card {
@@ -247,7 +267,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 			}
 
 			.project-card h3 {
-				font-size: 1.1rem;
+				font-size: var(--text-lg);
 				margin: 0;
 			}
 
@@ -260,15 +280,15 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 			}
 
 			.project-date {
-				font-size: 0.78rem;
+				font-size: var(--text-xs);
 				color: rgb(var(--text-faint));
 				font-variant-numeric: tabular-nums;
 				white-space: nowrap;
 			}
 
 			.project-description {
-				margin: 0.4em 0 0.8em;
-				font-size: 0.88rem;
+				margin: 0.35em 0 0.9em;
+				font-size: var(--text-base);
 				line-height: 1.55;
 				color: rgb(var(--text-muted));
 			}
@@ -293,7 +313,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 			.project-links {
 				display: flex;
 				gap: 1em;
-				font-size: 0.82rem;
+				font-size: var(--text-sm);
 				font-weight: 500;
 			}
 
@@ -315,9 +335,12 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 					width: 32px;
 					height: 32px;
 				}
-				.timeline-marker svg {
-					width: 16px;
-					height: 16px;
+				.marker-icon {
+					width: 17px;
+					height: 17px;
+				}
+				.marker-initial {
+					font-size: var(--text-base);
 				}
 				.project-card {
 					padding: 0.8em 0.95em 0.9em;
@@ -359,13 +382,13 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 			}
 
 			.post-card h3 {
-				font-size: 1.05rem;
+				font-size: var(--text-lg);
 				margin: 0 0 0.5em;
 				transition: color var(--duration) var(--ease);
 			}
 
 			.post-card p {
-				font-size: 0.85rem;
+				font-size: var(--text-base);
 				line-height: 1.5;
 				color: rgb(var(--text-muted));
 				margin: 0 0 0.75em;
@@ -373,7 +396,7 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 			}
 
 			.post-card .post-date {
-				font-size: 0.78rem;
+				font-size: var(--text-xs);
 				color: rgb(var(--text-faint));
 			}
 
@@ -426,20 +449,21 @@ const profileUrl = new URL(profileForSchema.src, Astro.site).toString();
 								return (
 									<li class="timeline-item">
 										<div class="timeline-marker" aria-hidden="true">
-											{project.image ? (
-												<img
-													src={project.image}
-													alt=""
-													width="36"
-													height="36"
-													loading="lazy"
-													decoding="async"
-													onerror="this.remove()"
-												/>
+											{!project.icon && <span class="marker-initial">{project.name.charAt(0).toUpperCase()}</span>}
+											{project.icon ? (
+												<span class="marker-icon" style={`--icon: url('${project.icon}')`} />
 											) : (
-												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-													<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-												</svg>
+												project.image && (
+													<img
+														src={project.image}
+														alt=""
+														width="36"
+														height="36"
+														loading="lazy"
+														decoding="async"
+														onerror="this.remove()"
+													/>
+												)
 											)}
 										</div>
 										<article class="project-card">
