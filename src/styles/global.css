@@ -10,11 +10,12 @@
   --accent-hover: #79b8ff;
   --accent-muted: rgba(88, 166, 255, 0.14);
   --bg: #11161d;
-  --bg-elevated: #1a212b;
-  --bg-muted: #222a35;
+  /* cards sit a clear tone step above the page: dark shadows barely register */
+  --bg-elevated: #1e2631;
+  --bg-muted: #27303c;
   --text: 220, 226, 234;
   --text-muted: 150, 160, 172;
-  --text-faint: 128, 137, 149;
+  --text-faint: 138, 147, 159; /* ≥4.5:1 on --bg-elevated */
   --border: 52, 60, 72;
   --black: 220, 226, 234;
   --gray: 150, 160, 172;
@@ -27,12 +28,20 @@
   --success: #56d364;
 
   /* elevation: in the dark theme a faint top highlight does the work a border used to */
-  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --shadow-sm: var(--highlight), 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 4px rgba(0, 0, 0, 0.2);
   --shadow-md: var(--highlight), 0 2px 4px rgba(0, 0, 0, 0.3), 0 8px 20px -4px rgba(0, 0, 0, 0.45);
   --shadow-lg: var(--highlight), 0 4px 8px rgba(0, 0, 0, 0.3), 0 20px 40px -8px rgba(0, 0, 0, 0.55);
   --box-shadow: var(--shadow-md);
   --header-bg: rgba(17, 22, 29, 0.78);
+
+  /* type scale (rem = 16px; body copy is set larger on the body element) */
+  --text-xs: 0.8125rem; /* 13px: tags, dates */
+  --text-sm: 0.9375rem; /* 15px: buttons, secondary links */
+  --text-base: 1.0625rem; /* 17px: card and summary copy */
+  --text-lg: 1.25rem; /* 20px: card titles, tagline */
+  --text-xl: 1.625rem; /* 26px: section headings */
+  --text-2xl: 2.75rem; /* 44px: page hero */
 
   /* shape */
   --radius-sm: 6px;
@@ -171,7 +180,7 @@ p {
   gap: 0.4em;
   min-height: 44px;
   padding: 0.5em 1.1em;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   border-radius: var(--radius);
   border: none;
@@ -203,14 +212,22 @@ p {
 }
 .tag {
   display: inline-block;
-  padding: 0.15em 0.55em;
-  font-size: 0.72rem;
+  padding: 0.1em 0.6em;
+  font-size: var(--text-xs);
   font-weight: 500;
   line-height: 1.6;
-  background: var(--accent-muted);
-  border-radius: 4px;
-  color: var(--accent);
+  /* neutral, so the accent colour is left to things you can click */
+  background: rgba(var(--text), 0.08);
+  border-radius: var(--radius-sm);
+  color: rgb(var(--text-muted));
   white-space: nowrap;
+}
+a.tag {
+  transition: color var(--duration) var(--ease), background var(--duration) var(--ease);
+}
+a.tag:hover {
+  background: var(--accent-muted);
+  color: var(--accent);
 }
 textarea {
   width: 100%;
